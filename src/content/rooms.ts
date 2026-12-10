@@ -1,6 +1,4 @@
 import type { StaticImageData } from "next/image";
-import arizona1 from "@/assets/rooms/arizona-1.jpg";
-import boston1 from "@/assets/rooms/boston-1.jpg";
 import coloradoDining from "@/assets/rooms/colorado-dining.jpg";
 import coloradoLiving from "@/assets/rooms/colorado-living-room.jpg";
 import coloradoNook from "@/assets/rooms/colorado-nook.jpg";
@@ -8,7 +6,6 @@ import georgiaDining from "@/assets/rooms/georgia-dining.jpg";
 import georgiaLiving from "@/assets/rooms/georgia-living-room.jpg";
 import montanaDining from "@/assets/rooms/montana-dining.jpg";
 import montanaLiving from "@/assets/rooms/montana-living-room.jpg";
-import nevada1 from "@/assets/rooms/nevada-1.jpg";
 import newYorkDining from "@/assets/rooms/new-york-dining.jpg";
 import newYorkLiving from "@/assets/rooms/new-york-living-room.jpg";
 import newYorkSeating from "@/assets/rooms/new-york-seating.jpg";
@@ -22,6 +19,9 @@ import texasBedroom from "@/assets/rooms/texas-bedroom.jpg";
 import washingtonBedroom from "@/assets/rooms/washington-bedroom.jpg";
 import montanaBedroom from "@/assets/rooms/montana-bedroom.jpg";
 import georgiaBedroom from "@/assets/rooms/georgia-bedroom.jpg";
+import nevadaBedroom from "@/assets/rooms/nevada-bedroom.jpg";
+import bostonBedroom from "@/assets/rooms/boston-bedroom.jpg";
+import arizonaBedroom from "@/assets/rooms/arizona-bedroom.jpg";
 import balconyTwoChairs from "@/assets/rooms/balcony-two-chairs.jpg";
 import balconyMarbleTable from "@/assets/rooms/balcony-marble-table.jpg";
 import balconyWhiteTable from "@/assets/rooms/balcony-white-table.jpg";
@@ -30,6 +30,9 @@ import kitchenAWide from "@/assets/rooms/kitchen-a-wide.jpg";
 import kitchenBClose from "@/assets/rooms/kitchen-b-close.jpg";
 import kitchenBFridge from "@/assets/rooms/kitchen-b-fridge.jpg";
 import kitchenBHob from "@/assets/rooms/kitchen-b-hob.jpg";
+import studioKitchenA from "@/assets/rooms/studio-kitchen-a.jpg";
+import studioKitchenB from "@/assets/rooms/studio-kitchen-b.jpg";
+import studioToilet from "@/assets/rooms/studio-toilet.jpg";
 import { roomFacts, type RoomFacts, type RoomSlug } from "./room-facts";
 import type { Tour } from "./tours";
 
@@ -58,6 +61,13 @@ const balcony = {
   twoChairs: { src: balconyTwoChairs, alt: "Private balcony with two chairs, a small table and a view of the trees", position: "50% 60%" },
   marbleTable: { src: balconyMarbleTable, alt: "Private balcony with a chair, a marble table and a view of the trees", position: "50% 60%" },
   whiteTable: { src: balconyWhiteTable, alt: "Private balcony with a chair, a white table and a view of the trees", position: "50% 60%" },
+} satisfies Record<string, Photo>;
+
+/** The studios' kitchens and bathrooms look alike, so they share these photos. */
+const studio = {
+  kitchenA: { src: studioKitchenA, alt: "Kitchenette with a gas hob, kettle, microwave, sink and wall cabinets", position: "50% 62%" },
+  kitchenB: { src: studioKitchenB, alt: "Kitchenette with a two-burner gas hob, sink, microwave and open shelves of plates", position: "50% 58%" },
+  toilet: { src: studioToilet, alt: "Bathroom with a toilet, basin, lit mirror and water heater", position: "50% 62%" },
 } satisfies Record<string, Photo>;
 
 const photos: Record<RoomSlug, [Photo, ...Photo[]]> = {
@@ -100,13 +110,13 @@ const photos: Record<RoomSlug, [Photo, ...Photo[]]> = {
     balcony.twoChairs,
     kitchen.bFridge,
   ],
-  nevada: [{ src: nevada1, alt: "Nevada studio" }],
-  boston: [{ src: boston1, alt: "Boston studio" }],
-  arizona: [{ src: arizona1, alt: "Arizona studio" }],
+  nevada: [{ src: nevadaBedroom, alt: "Bedroom with a double bed, a wall-mounted TV, a mini fridge, a standing fan and a wardrobe", position: "50% 60%" }, studio.kitchenA, studio.toilet],
+  boston: [{ src: bostonBedroom, alt: "Bedroom with a double bed, a tall padded headboard, a wall-mounted TV, a mini fridge and a standing fan", position: "50% 60%" }, studio.kitchenB, studio.toilet],
+  arizona: [{ src: arizonaBedroom, alt: "Bedroom with a double bed, a fan-shaped headboard, a wardrobe and a smart-lock door", position: "40% 50%" }, studio.kitchenA, studio.toilet],
 };
 
-/** Rooms whose photos are real. The rest still use stand-in photos that must be replaced before launch. */
-const realPhotos = new Set<RoomSlug>(["new-york", "washington", "montana", "colorado", "georgia", "texas"]);
+/** Rooms whose photos are real. Any other room still uses stand-in photos that must be replaced before launch. */
+const realPhotos = new Set<RoomSlug>(["new-york", "washington", "montana", "colorado", "georgia", "texas", "nevada", "boston", "arizona"]);
 
 export const rooms: Room[] = roomFacts.map((facts) => ({
   ...facts,

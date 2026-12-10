@@ -45,8 +45,10 @@ const studio = (
 ): RoomFacts => ({
   slug, name, code, floor: null,
   kind: "studio", bedrooms: null, beds: 1, sleeps: 2, price: STUDIO_PRICE,
-  description: "A studio for up to two guests.",
-  highlight: null, balcony: false, amenitiesConfirmed: false, ...extra,
+  // Every studio has the same in-room amenities as Arizona (owner confirmed).
+  description:
+    "A studio for up to two guests, with a fitted kitchen, washing machine, 55-inch TV, fast internet and smart-lock entry.",
+  highlight: null, balcony: false, amenitiesConfirmed: true, ...extra,
 });
 
 export const roomFacts: RoomFacts[] = [
@@ -58,11 +60,7 @@ export const roomFacts: RoomFacts[] = [
   apartment("georgia", "Georgia", "GA", "Top floor"),
   studio("nevada", "Nevada", "NV"),
   studio("boston", "Boston", "BOS"),
-  studio("arizona", "Arizona", "AZ", {
-    description:
-      "A studio for up to two guests, with a fitted kitchen, washing machine, 55-inch TV, fast internet and smart-lock entry.",
-    amenitiesConfirmed: true,
-  }),
+  studio("arizona", "Arizona", "AZ"),
 ];
 
 export const kindLabel: Record<RoomKind, string> = {

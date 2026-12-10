@@ -74,9 +74,22 @@ test("clicking a small photo shows it in the large view", async ({ page }) => {
   await expect(tiles.nth(1)).toHaveAttribute("aria-pressed", "true");
   await expect(tiles.first()).toHaveAttribute("aria-pressed", "false");
   await expect(page.getByRole("img", { name: "New York: bedroom with a double bed, gold cushions, a wall-mounted TV and a mini fridge" })).toBeVisible();
-  // A room with one photo shows no tiles.
+  // Studios show their bedroom, kitchen and bathroom.
   await page.goto("/stay/nevada");
-  await expect(page.getByRole("list", { name: "Photos of Nevada" })).toHaveCount(0);
+  const studioTiles = page.getByRole("list", { name: "Photos of Nevada" }).getByRole("button");
+  await expect(studioTiles).toHaveCount(3);
+  await studioTiles.nth(2).click();
+  await expect(page.getByRole("img", { name: "Nevada: bathroom with a toilet, basin, lit mirror and water heater" })).toBeVisible();
+});
+
+test("every studio lists the same in-room amenities", async ({ page }) => {
+  for (const slug of ["nevada", "boston", "arizona"]) {
+    await page.goto(`/stay/${slug}`);
+    const section = page.getByRole("region", { name: "In this studio" });
+    await expect(section).toBeVisible();
+    await expect(section.getByText("55-inch smart TV")).toBeVisible();
+    await expect(section.getByText("Private balcony")).toHaveCount(0);
+  }
 });
 
 test("all room cards are the same height", async ({ page }) => {

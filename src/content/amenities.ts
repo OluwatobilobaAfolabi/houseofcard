@@ -36,6 +36,6 @@ export const amenityDeck: {
   { label: "Sit-out area", icon: "sofa", src: sitOut, alt: "The sit-out area with benches, umbrellas and seating", position: "30% 60%" },
   { label: "Table tennis", icon: "paddle", src: tableTennis, alt: "Table tennis table in the courtyard", position: "50% 55%" },
   { label: "Snooker", icon: "ball", src: snooker, alt: "Snooker table with balls and cues under a red umbrella", position: "50% 60%" },
-  { label: "Serene environment", icon: "moon", src: serene, alt: "A quiet seating nook with garden views", position: "45% 60%" },
+  { label: "Private balcony", icon: "balcony", src: serene, alt: "Private balcony with two chairs, a small table and a window onto the garden", position: "45% 60%" },
   { label: "Free parking", icon: "park", src: parking, alt: "Covered parking beside the building", position: "62% 60%" },
 ];

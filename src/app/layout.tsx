@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { InlineScript } from "@/components/inline-script";
 import { site } from "@/content/site";
+import { intro } from "@/lib/intro";
 import { siteUrl } from "@/lib/site-url";
 import { fontVariables } from "./fonts";
 import "./globals.css";
@@ -22,8 +24,10 @@ export const viewport: Viewport = { themeColor: "#0a0908", colorScheme: "dark" }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-NG" data-scroll-behavior="smooth" className={fontVariables}>
+    // The intro script adds a class to <html> before React starts, so React should keep it.
+    <html lang="en-NG" data-scroll-behavior="smooth" className={fontVariables} suppressHydrationWarning>
       <body id="top">
+        <InlineScript html={`(${intro.toString()})(${JSON.stringify(site.name)})`} />
         <a href="#main" className="btn btn-gold fixed top-3 left-3 z-50 -translate-y-24 focus:translate-y-0">
           Skip to main content
         </a>
